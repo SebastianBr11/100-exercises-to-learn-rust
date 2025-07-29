@@ -12,6 +12,39 @@
 // interested in learning more about it.
 // You don't have to though: it's perfectly okay to write three separate
 // implementations manually. Venture further only if you're curious.
+trait Power<T> {
+    fn power(&self, power: T) -> Self;
+}
+
+impl Power<u16> for u32 {
+    fn power(&self, power: u16) -> Self {
+        let mut product = 1;
+        for i in 1..=power {
+            product *= self
+        }
+        product
+    }
+}
+
+impl Power<u32> for u32 {
+    fn power(&self, power: u32) -> Self {
+        let mut product = 1;
+        for i in 1..=power {
+            product *= self
+        }
+        product
+    }
+}
+
+impl Power<&u32> for u32 {
+    fn power(&self, power: &u32) -> Self {
+        let mut product = 1;
+        for i in 1..=*power {
+            product *= self
+        }
+        product
+    }
+}
 
 #[cfg(test)]
 mod tests {
