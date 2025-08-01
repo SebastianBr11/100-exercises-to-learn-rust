@@ -8,6 +8,32 @@ enum Status {
     Done,
 }
 
+#[derive(Debug)]
+struct ConversionError {}
+
+impl TryFrom<String> for Status {
+    type Error = ConversionError;
+
+    fn try_from(value: String) -> Result<Self, Self::Error> {
+        value.as_str().try_into()
+    }
+}
+impl TryFrom<&str> for Status {
+    type Error = ConversionError;
+
+    fn try_from(value: &str) -> Result<Self, Self::Error> {
+        if value.to_lowercase() == "todo" {
+            Ok(Status::ToDo)
+        } else if value.to_lowercase() == "inprogress" {
+            Ok(Status::InProgress)
+        } else if value.to_lowercase() == "done" {
+            Ok(Status::Done)
+        } else {
+            Err(ConversionError {})
+        }
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
