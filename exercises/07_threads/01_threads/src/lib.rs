@@ -15,7 +15,13 @@
 use std::thread;
 
 pub fn sum(v: Vec<i32>) -> i32 {
-    todo!()
+    let mut half_1 = v.clone();
+    let half_2 = half_1.split_off(v.len() / 2);
+    println!("{half_1:?} {half_2:?}");
+    let thread_1: thread::JoinHandle<i32> = thread::spawn(move || half_1.iter().sum());
+    let thread_2: thread::JoinHandle<i32> = thread::spawn(move || half_2.iter().sum());
+
+    thread_1.join().unwrap() + thread_2.join().unwrap()
 }
 
 #[cfg(test)]
