@@ -6,7 +6,11 @@
 use std::thread;
 
 pub fn sum(v: Vec<i32>) -> i32 {
-    todo!()
+    let leak = v.leak();
+    let (half_1, half_2) = leak.split_at(leak.len());
+    let thread_1 = thread::spawn(|| half_1.iter().sum::<i32>());
+    let thread_2 = thread::spawn(|| half_2.iter().sum::<i32>());
+    thread_1.join().unwrap() + thread_2.join().unwrap()
 }
 
 #[cfg(test)]
