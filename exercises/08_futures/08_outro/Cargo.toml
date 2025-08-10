@@ -4,4 +4,7 @@ version = "0.1.0"
 edition = "2021"
 
 [dependencies]
+ticket_fields = { path = "../../../helpers/ticket_fields" }
 tokio = { version = "1", features = ["full"] }
+axum = "0.8.4"
+serde = { version = "1.0", features = ["derive"] }
